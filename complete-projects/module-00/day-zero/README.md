@@ -1,11 +1,16 @@
-# Day Zero — Module 0
+# day_zero
 
-The app you poke in lesson 0.3. You are not supposed to understand the code
-yet. Find the 👉 lines in `lib/main.dart`, change them, and run it again.
+A new Flutter project.
 
-## Run it
+## Getting Started
 
-```
-flutter pub get
-flutter run
-```
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

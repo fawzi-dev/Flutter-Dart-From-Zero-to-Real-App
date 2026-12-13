@@ -3,6 +3,22 @@
 // The two labels on ConstScreen move into Labels: static const fields, one
 // copy, kept on the class. Every way of writing them except static const
 // fails, and the reason each one fails is the lesson.
+//
+// ON CAMERA, in this order:
+//   1. Above LoudLabel, class Labels with two plain fields:
+//      final withoutConst = 'without const'; final withConst = 'with const';
+//      Use them: LoudLabel(name: Labels.withConst). Red: "Instance member
+//      'withConst' can't be accessed using static access." A plain field
+//      lives on an object, and Labels is the class.
+//   2. Add static: static final. Labels.withConst works with no object. But
+//      the const LoudLabel line goes red: "Arguments of a constant creation
+//      must be constant expressions." static final is only decided when the
+//      app runs.
+//   3. Swap to const without static: "Only static fields can be declared as
+//      const." A const is settled before any object exists. The LoudLabel
+//      lines show step 1's error again: no static, so no class access.
+//   4. static const: every line is clean. Run, tap three times: still four
+//      builds without const and one with. The const label kept its skip.
 
 import 'package:flutter/material.dart';
 

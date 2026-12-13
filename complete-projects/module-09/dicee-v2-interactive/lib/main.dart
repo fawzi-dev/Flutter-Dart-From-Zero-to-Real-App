@@ -3,6 +3,11 @@
 // complete-projects/module-08/dicee-v1-static/ -- the diff IS the lesson:
 // a StatefulWidget, state fields, one setState, a real button and callbacks.
 // The layout is untouched from Module 8.
+//
+// Recorded in three videos; the beats for each are in its step file:
+//   1 of 3  steps/step_1_rolls.dart            Stateful, two fields, setState, ROLL
+//   2 of 3  steps/step_2_tap_the_die.dart      VoidCallback: tap the die itself
+//   3 of 3  steps/step_3_count_and_doubles.dart  rollCount, ? :, collection if
 
 import 'dart:math';
 

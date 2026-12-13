@@ -1,7 +1,7 @@
 # Steps — Dicee, rolling
 
 Lesson 9.4 in three videos. Each file is `lib/main.dart` as it stood at the
-end of one video, and its header says what that video added. The first
+end of one video, and its header lists that video's beats in order. The first
 one starts from the Module 8 Dicee (`../../module-08/dicee-v1-static/`).
 
 | File | Video | What it adds |

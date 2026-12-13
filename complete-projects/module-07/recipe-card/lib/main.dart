@@ -1,4 +1,4 @@
-// Recipe Card — the project you build across lessons 7.8 to 7.13,
+// Recipe Card — the project Fawzi builds on camera across lessons 7.8 to 7.13,
 // with one last change in 7.15.
 //
 // This file is the FINISHED card: everything the build videos add, in one
@@ -10,8 +10,8 @@
 // No state anywhere — this screen never changes, and that is the point. State
 // arrives in Module 9.
 //
-// Your challenge (7.17, the About Me Card) is a DIFFERENT shape on purpose.
-// Same skills, different screen — so you have to apply, not copy.
+// The students' challenge (7.17, the About Me Card) is a DIFFERENT shape on
+// purpose. Same skills, different screen — so they have to apply, not copy.
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -48,7 +48,7 @@ class KitchenScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       // Colours set straight on the widgets, with named parameters. There is
-      // an app-wide way to do this (ThemeData) and it is Module 13's subject.
+      // an app-wide way to do this (ThemeData) and it is Module 12's subject.
       backgroundColor: kBackground,
       appBar: AppBar(
         backgroundColor: kTomato,

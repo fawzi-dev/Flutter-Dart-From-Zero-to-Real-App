@@ -25,8 +25,9 @@ class ContactTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dismissible(
       // Keyed by the CONTACT, never by the index. With ValueKey(index),
-      // deleting row two makes Flutter think row three became row two, and
-      // the wrong one vanishes. Lesson 10.4's headline bug.
+      // deleting a middle row hands its name tag to the row that slides up,
+      // and Flutter throws "A dismissed Dismissible widget is still part of
+      // the tree". Lesson 10.5 P3's rule.
       key: ValueKey(contact),
       direction: DismissDirection.endToStart,
       background: Container(

@@ -1,6 +1,6 @@
 // Dicee — Module 8 project (STATIC layout only)
 // Built in solution video 8.10. The interactive version lives in
-// complete-projects/module-09/dicee-v2-interactive/ — diff them; the diff IS lesson 9.4.
+// complete-projects/module-09/dicee-v2-interactive/ — diff them; the diff IS lesson 9.5.
 //
 // Rubric point: the dice share the width equally on ANY screen size,
 // because there is not one hardcoded width in this file. Expanded does it.

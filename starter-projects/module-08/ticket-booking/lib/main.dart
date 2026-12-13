@@ -34,8 +34,403 @@ class TicketScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: kSurface,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(kGapL),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                EventPoster(),
+                SizedBox(height: kGapXL),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "Night at the Citadel — Open Air Summer Serie",
+                        style: TextStyle(
+                          color: kInk,
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    SizedBox(
+                      width: kGapS,
+                    ),
+                    Icon(
+                      Icons.favorite_border,
+                      color: kMuted,
+                    ),
+                  ],
+                ),
+                SizedBox(height: kGapS),
+                EvenDetails(),
+
+                SizedBox(height: kGapXL),
+
+                SoldBar(sold: 142, total: 200),
+                SizedBox(height: kGapXL),
+
+                Tiers(),
+                SizedBox(height: kGapXL),
+
+                QuantityRow(qty: 2),
+                SizedBox(height: kGapXL),
+
+                DividerContainer(),
+                SizedBox(height: kGapXL),
+
+                TotalRow(),
+                SizedBox(height: kGapXL),
+
+                BookButton(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class EvenDetails extends StatelessWidget {
+  const EvenDetails({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "SAT  ·  14 SEP  ·  8:00 PM",
+          style: TextStyle(
+            color: kMuted,
+            fontSize: 12,
+            letterSpacing: 2,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: kGapS),
+        Text(
+          'An open-air night in the old amphitheatre, with the city '
+          'walls behind the stage and doors opening an hour early.',
+          style: TextStyle(fontSize: 14, height: 1.45, color: kMuted),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
+}
+
+class DividerContainer extends StatelessWidget {
+  const DividerContainer({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: kLine,
+      height: 2,
+      width: double.infinity,
+    );
+  }
+}
+
+class BookButton extends StatelessWidget {
+  const BookButton({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 16),
+      decoration: BoxDecoration(
+        color: kAccent,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Text(
+        "Book now",
+        style: TextStyle(
+          fontSize: 16,
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+class TotalRow extends StatelessWidget {
+  const TotalRow({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Total",
+          style: TextStyle(fontSize: 15, color: kMuted),
+        ),
+        Text(
+          "120,000 IQD",
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kInk),
+        ),
+      ],
+    );
+  }
+}
+
+class QuantityRow extends StatelessWidget {
+  const QuantityRow({super.key, required this.qty});
+
+  final int qty;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Tickets",
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        Row(
+          children: [
+            StepButton(
+              icon: Icons.remove,
+            ),
+
+            SizedBox(
+              width: 48,
+              child: Text(
+                qty.toString(),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+
+            StepButton(icon: Icons.add),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class StepButton extends StatelessWidget {
+  const StepButton({super.key, required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: kLine),
+      ),
+      child: Icon(icon),
+    );
+  }
+}
+
+class Tiers extends StatelessWidget {
+  const Tiers({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: kGapS,
+      children: [
+        Expanded(
+          // Object 1
+          child: TierChip(
+            name: "STANDARD",
+            price: "35,00",
+          ),
+        ),
+        // Object 2
+        Expanded(
+          child: TierChip(
+            name: "VIP",
+            price: "60,00",
+            isSelected: true,
+          ),
+        ),
+        // Object 3
+        Expanded(
+          child: TierChip(
+            name: "BACKSTAGE",
+            price: "95,00",
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class TierChip extends StatelessWidget {
+  const TierChip({
+    super.key,
+    required this.name,
+    required this.price,
+    this.isSelected = false,
+  });
+
+  final String name;
+  final String price;
+  final bool isSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      decoration: BoxDecoration(
+        color: isSelected ? kAccent : Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: kLine),
+      ),
+      child: Column(
+        children: [
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: isSelected ? Colors.white : kInk,
+            ),
+          ),
+          Text(
+            price,
+            style: TextStyle(
+              color: isSelected ? Colors.white : kMuted,
+              fontSize: 12,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SoldBar extends StatelessWidget {
+  const SoldBar({super.key, required this.sold, required this.total});
+
+  final int sold;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final remaining = total - sold;
+    return Row(
+      children: [
+        Text(
+          "$sold sold",
+          style: TextStyle(color: kMuted, fontSize: 12),
+        ),
+        SizedBox(
+          width: kGapS,
+        ),
+        Expanded(
+          flex: sold,
+          child: Container(
+            height: 6,
+            decoration: BoxDecoration(
+              color: kAccent,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+        ),
+        Expanded(
+          flex: remaining,
+          child: Container(
+            height: 6,
+            decoration: BoxDecoration(
+              color: kLine,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: kGapS,
+        ),
+        Text(
+          "$total seats",
+          style: TextStyle(color: kMuted, fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
+
+class EventPoster extends StatelessWidget {
+  const EventPoster({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Image.asset(
+            "assets/event.jpg",
+            height: 210,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          ),
+        ),
+
+        Positioned(
+          top: kGapM,
+          left: kGapM,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: kAccent,
+            ),
+            child: Text(
+              "FEW LEFT",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                letterSpacing: 2,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

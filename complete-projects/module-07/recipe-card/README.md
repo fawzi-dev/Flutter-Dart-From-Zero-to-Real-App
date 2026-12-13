@@ -1,6 +1,6 @@
-# Recipe Card — the Module 7 lesson project
+# Recipe Card — the Module 7 instructor project
 
-This is the app built in the videos, one piece per video, across
+This is the app **Fawzi builds on camera**, one piece per video, across
 lessons **7.8 → 7.13**, with one last change in **7.15**. `lib/main.dart` is
 the finished card.
 
@@ -30,11 +30,16 @@ and reads each error rather than adding anything.
 
 The snapshots in `steps/` all compile and all have a `main()`, so any one of
 them can be copied over `lib/main.dart` to jump straight to that point in the
-build — useful if you want to pick up from the middle.
+build — useful if a take has to be re-shot from the middle.
 
-## Before you run it
+## Before recording
 
-`google_fonts` fetches the font on first launch, so your machine needs an
+**Swap the two images for real ones.** `assets/shakshuka.jpg` and
+`assets/cook.jpg` ship as drawn placeholders so the project runs for anybody
+who clones it. A real food photo and a real photo of Fawzi will look far
+better on camera — keep the same filenames and nothing else changes.
+
+`google_fonts` fetches the font on first launch, so the machine needs an
 internet connection the first time the app runs.
 
 ## Why a recipe and not a profile
@@ -43,9 +48,9 @@ Module 7's challenge (7.17) is the **About Me Card** — a circular photo, a
 name, a badge, and icon rows. This card is deliberately a different shape:
 a hero photo, a stat line, a list of ingredient rows.
 
-Same widgets, different screen. You cannot copy this file into the
-challenge; you have to apply what you learned. That is the whole reason the
-lesson project is a recipe.
+Same widgets, different screen. Students cannot copy this file into the
+challenge; they have to apply what they learned. That is the whole reason the
+instructor project is a recipe.
 
 ## Scope
 

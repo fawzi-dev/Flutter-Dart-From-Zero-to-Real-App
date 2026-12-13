@@ -2,6 +2,17 @@
 //
 // No layout changes at all. The colours move out of the top of the file and
 // onto a class, which is the first time static appears in this course.
+//
+// ON CAMERA, in this order:
+//   1. const is revision from 7.12: settled while you type, built once.
+//   2. Make the AppColors class. Move the five colours onto it as
+//      static const. Fix the call sites -- kRed becomes AppColors.red.
+//   3. Say what static bought: one copy, on the class, no object needed.
+//      You never write AppColors() and there is no reason to.
+//   4. Cause the error on purpose -- see the commented line in AppColors --
+//      read the real message off the screen, then delete it.
+//   5. The question that picks the home: does this differ from object to
+//      object? No means it is not a field.
 
 import 'package:flutter/material.dart';
 
@@ -18,7 +29,7 @@ class AppColors {
   static const blue = Color(0xFF4A7FB5);
   static const gold = Color(0xFFE0A33E);
 
-  // Uncomment both lines. The second one will not compile:
+  // Uncomment both lines on camera. The second one will not compile:
   //   The instance member 'favourite' can't be accessed in an initializer.
   // favourite needs an AppColors object before it means anything. copy is
   // asking for it before any object exists. That is the whole of static.

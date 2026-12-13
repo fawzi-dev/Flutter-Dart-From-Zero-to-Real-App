@@ -2,6 +2,17 @@
 //
 // The famous yellow and black stripes, caused on purpose and then fixed
 // three different ways.
+//
+// ON CAMERA, in this order:
+//   1. Give the three cards width: 140. Run it. Read the stripes, and read
+//      the real console message: "A RenderFlex overflowed by N pixels".
+//   2. Say what it means: a Row asked for more room than it was given. It
+//      is not a crash, and the app keeps running.
+//   3. Fix 1 -- Expanded. The cards share what exists. Undo.
+//   4. Fix 2 -- SingleChildScrollView with Axis.horizontal. Undo.
+//   5. Fix 3 -- the long title. Add maxLines: 1 and TextOverflow.ellipsis
+//      inside ColorCard, once, and every card in the app is fixed.
+//   6. Which fix is right depends on whether the content must all be seen.
 
 import 'package:flutter/material.dart';
 

@@ -29,7 +29,7 @@ class _ListScreenState extends State<ListScreen> {
     setState(() => items.add(newItem));
   }
 
-  // Delete straight away, but keep a way back: the undo from 10.4.
+  // Delete straight away, but keep a way back: the undo from 10.5 P6.
   void deleteItem(GroceryItem item) {
     final removedIndex = items.indexOf(item);
     setState(() => items.remove(item));

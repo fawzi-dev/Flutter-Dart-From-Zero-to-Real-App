@@ -29,7 +29,7 @@ Build the dice screen — layout only. Next module, one function brings it to li
 - The gradient: wrap the body in a `Container` with `decoration: BoxDecoration(gradient: LinearGradient(...))`. Same `BoxDecoration` you used for cards in lesson 7.11 — one new property.
 - `Spacer()` pushes things apart by eating the leftover space — handy between the title, the dice and the button.
 - The icon and the word sit side by side, so the button's child is a small `Row`. On its own a Row stretches to the full width — `mainAxisSize: MainAxisSize.min` makes it hug its children.
-- Dice look squished? Check whether some parent forces a height. The inspector's layout explorer (video 8.6) shows you exactly who decided what size.
+- Dice look squished? Check whether some parent forces a height. The inspector's layout explorer (video 8.7) shows you exactly who decided what size.
 
 ## Bonus
 Add a third die. With correct `Expanded` usage this is one more child in the Row and everything still fits. (Delete it after — Dicee canon is two dice.)

@@ -2,6 +2,17 @@
 //
 // Anything can be a button. DieFace can't know what a tap should do, so it
 // takes the job from outside: a VoidCallback, handed down by the page.
+//
+// ON CAMERA, in this order:
+//   1. Tap a die: nothing. People try it first, so make it work.
+//   2. DieFace can't know what rolling is -- only the page does. A parameter
+//      can hold a VALUE (int value) or a FUNCTION: final VoidCallback onTap.
+//   3. Read VoidCallback in two halves. void: gives nothing back, like every
+//      void function since Module 3. Callback: handed over now, called back
+//      later, when a finger arrives.
+//   4. Wrap the die's Container in a GestureDetector(onTap: onTap) (9.1 P3).
+//   5. The page hands it over bare: onTap: rollDice. Tap a die: both roll.
+//      The function goes down, the tap comes back up.
 
 import 'dart:math';
 

@@ -2,6 +2,17 @@
 //
 // The counter from step 3, working. Two problems, one tool each: count moves
 // into a State object that survives rebuilds, and setState asks for one.
+//
+// ON CAMERA, in this order:
+//   1. Cursor on StatelessWidget, Ctrl+. -> "Convert to StatefulWidget".
+//      Read the two classes it made.
+//   2. Move int count = 0 out of build, up into _CounterScreenState.
+//   3. Wrap count++ in setState. Save, tap: it counts.
+//   4. Say it with the slide: change the data, ask for a rebuild, build runs
+//      again and reads the new data.
+//   5. Take setState away again: 9.2's symptom, on demand. Put it back.
+//   6. Which widgets should be Stateful? Does anything on this screen change
+//      while the user is looking at it? ButtonScreen: no. CounterScreen: yes.
 
 import 'package:flutter/material.dart';
 

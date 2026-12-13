@@ -1,5 +1,5 @@
 // Shopping List — Module 10 project
-// Built in solution videos 10.9 and 10.10.
+// Built in solution videos 10.11 P1 to P7.
 //
 // The course's first MULTI-FILE app: models/, screens/, widgets/, plus a
 // shared app_colors.dart. main.dart holds app setup only.
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       // Colours are set on each Scaffold and AppBar directly, using named
       // parameters you already know. There is an app-wide way to do this
-      // (ThemeData) and it is Module 13's subject.
+      // (ThemeData) and it is Module 12's subject.
       home: const ListScreen(),
     );
   }

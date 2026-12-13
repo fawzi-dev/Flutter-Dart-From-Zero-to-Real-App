@@ -10,19 +10,19 @@ import 'package:contacts/screens/add_contact_screen.dart';
 import 'package:contacts/screens/contact_detail_screen.dart';
 
 void main() {
-  testWidgets('10.2 P2 — the list renders and the star toggles', (tester) async {
+  testWidgets('10.3 P2 — the list renders and the star toggles', (tester) async {
     await tester.pumpWidget(const MyApp());
 
     expect(find.text('Contacts (3)'), findsOneWidget);
     expect(find.text('Sara Ahmed'), findsOneWidget);
-    expect(find.byIcon(Icons.star), findsOneWidget); // Payam starts starred
+    expect(find.byIcon(Icons.star), findsOneWidget); // Peshawa starts starred
 
     await tester.tap(find.byIcon(Icons.star_border).first);
     await tester.pump();
     expect(find.byIcon(Icons.star), findsNWidgets(2));
   });
 
-  testWidgets('10.6 P1 — tapping a row opens the detail screen', (tester) async {
+  testWidgets('10.8 P1 — tapping a row opens the detail screen', (tester) async {
     await tester.pumpWidget(const MyApp());
 
     await tester.tap(find.text('Sara Ahmed'));
@@ -32,7 +32,7 @@ void main() {
     expect(find.text('0100 111 2233'), findsWidgets);
   });
 
-  testWidgets('10.6 P2 — the add screen returns a contact', (tester) async {
+  testWidgets('10.8 P2 — the add screen returns a contact', (tester) async {
     await tester.pumpWidget(const MyApp());
 
     await tester.tap(find.byIcon(Icons.add));
@@ -48,7 +48,7 @@ void main() {
     expect(find.text('Contacts (4)'), findsOneWidget);
   });
 
-  testWidgets('10.6 P2 — backing out of the add screen does not crash',
+  testWidgets('10.8 P4 — backing out of the add screen does not crash',
       (tester) async {
     await tester.pumpWidget(const MyApp());
 
@@ -62,7 +62,7 @@ void main() {
     expect(find.text('Contacts (3)'), findsOneWidget);
   });
 
-  testWidgets('10.6 P2 — an empty name is refused', (tester) async {
+  testWidgets('10.8 P2 — an empty name is refused', (tester) async {
     await tester.pumpWidget(const MyApp());
 
     await tester.tap(find.byIcon(Icons.add));
@@ -75,7 +75,7 @@ void main() {
     expect(find.byType(AddContactScreen), findsOneWidget);
   });
 
-  test('10.2 P2 — the avatar initial handles an empty name', () {
+  test('10.3 P1 — the avatar initial handles an empty name', () {
     expect(Contact(name: 'sara', phone: '').initial, 'S');
     expect(Contact(name: '', phone: '').initial, '?');
   });

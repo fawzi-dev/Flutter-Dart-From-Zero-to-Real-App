@@ -1,0 +1,56 @@
+// End of lesson 10.7 P3 -- "Your Own Waiting Function".
+//
+// ON CAMERA, in order:
+//   cookOrder() rewritten: async, await Future.delayed(...) with no value --
+//   the oven, a pure wait -- then return 'Falafel wrap'. Nothing else changes,
+//   and Order still prints got: Falafel wrap two seconds later.
+//   Planned mistake (red): String cookOrder() async -> 'Functions marked
+//   'async' must have a return type which is a supertype of 'Future'.'
+//   Planned mistake (quiet): drop the await before Future.delayed -> the wrap
+//   arrives at once. The kitchen didn't wait for its own oven. Put it back.
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: OrderScreen(),
+    );
+  }
+}
+
+/// A pretend kitchen, written the way real waiting code is written: async,
+/// an await inside, and a plain String at the end. The caller still gets a
+/// `Future<String>` straight away -- async wraps the return in a buzzer.
+Future<String> cookOrder() async {
+  await Future.delayed(const Duration(seconds: 2)); // the oven: a pure wait
+  return 'Falafel wrap'; // a plain String; the caller receives Future<String>
+}
+
+class OrderScreen extends StatelessWidget {
+  const OrderScreen({super.key});
+
+  // async: this method contains waiting, so it hands back a Future<void>.
+  Future<void> order() async {
+    final food = await cookOrder(); // wait here for the buzzer, then collect
+    debugPrint('got: $food'); // two seconds later: got: Falafel wrap
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Waiting')),
+      body: Center(
+        child: FilledButton(onPressed: order, child: const Text('Order')),
+      ),
+    );
+  }
+}

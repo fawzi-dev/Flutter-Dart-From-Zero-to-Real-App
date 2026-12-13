@@ -3,6 +3,18 @@
 // A number with limits gets a control with the limits built in. A new screen,
 // HeightScreen: one card, a big rounded number, and a Slider held to 120-220.
 // Nothing to parse, because nothing outside the walls can come out.
+//
+// ON CAMERA, in this order:
+//   1. Below DoubleScreen, a new screen: HeightScreen, typed with stful.
+//      home: HeightScreen(). A Card with elevation: 0, the word Height, and
+//      a big number.
+//   2. double height = 175 -- a double, because the thumb can stop anywhere.
+//   3. Text('${height.round()} cm'): round() gives the nearest whole number.
+//   4. The Slider: value, min, max, divisions, onChanged + setState. The
+//      same loop as the dropdown, the switch and the checkbox.
+//   5. Drag to both ends: 120, 220. No keyboard, nothing to parse.
+//   6. Break it: double height = 250, hot restart, read "Value 250.0 is not
+//      between minimum 120.0 and maximum 220.0". Put 175 back.
 
 import 'package:flutter/material.dart';
 

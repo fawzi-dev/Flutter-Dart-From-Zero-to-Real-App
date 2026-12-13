@@ -78,4 +78,4 @@ The commas are not the lesson, so a package does them.
 ## Scope
 
 No packages, no network, no storage. Close the app and it forgets everything —
-that is Module 15's job.
+that is Module 14's job.

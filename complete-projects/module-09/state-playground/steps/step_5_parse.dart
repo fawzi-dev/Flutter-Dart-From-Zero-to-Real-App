@@ -3,6 +3,21 @@
 // A tiny "double my number" screen. First it trusts the user and crashes;
 // then tryParse and errorText make it polite. The ticket card read a typed
 // code in 9.6 P1-P2. Now a numeric field must convert text safely.
+//
+// ON CAMERA, in this order:
+//   1. After CounterScreen, add DoubleScreen, typed with stful.
+//      home: DoubleScreen(). Recap the controller from 9.6 P1 (and its dispose), a field, a
+//      button, a result.
+//   2. First version: double.parse. Type 21, tap: 42.0. Ship it.
+//   3. Type abc, tap. Nothing changes on screen -- read the terminal:
+//      EXCEPTION CAUGHT BY GESTURE, "The following FormatException was
+//      thrown while handling a gesture: Invalid double". Empty the field,
+//      tap: the same again.
+//   4. double.tryParse. Hover number: double? -- Module 5 pays off. Try to
+//      multiply it: Dart refuses until null is handled.
+//   5. The if, and errorText: a polite red line under the field instead.
+//   6. keyboardType: TextInputType.number. Then say it: the keypad reduces
+//      bad input, it doesn't prevent it. Users paste.
 
 import 'package:flutter/material.dart';
 

@@ -1,7 +1,7 @@
 # Snapshots of the card, stage by stage
 
-Each file is `lib/main.dart` exactly as it stood at the end of one
-lesson. Drop one into `lib/` and run it if you want to see the card at that
+Each file is `lib/main.dart` exactly as it stood at the end of one stretch of
+filming. Drop one into `lib/` and run it if you want to see the card at that
 point, or diff two of them to see what a lesson actually changed.
 
 | File | Lesson | What it adds |

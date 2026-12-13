@@ -2,6 +2,15 @@
 //
 // Same three cards. Now they are given different heights, because
 // crossAxisAlignment is invisible until the children disagree about size.
+//
+// ON CAMERA, in this order:
+//   1. Give the three cards heights 100 / 160 / 120. Run it.
+//   2. mainAxisAlignment: start, end, center, spaceBetween, spaceAround,
+//      spaceEvenly -- six values, one at a time, saying each out loud.
+//   3. crossAxisAlignment: start, center, end, stretch.
+//   4. Swap Row for Column and show the same two properties swapping axes.
+//   5. Spacing: a SizedBox(width: kGapM) between two cards, by hand.
+//   6. Then the scale -- kGapS / kGapM / kGapL, and never a raw number.
 
 import 'package:flutter/material.dart';
 

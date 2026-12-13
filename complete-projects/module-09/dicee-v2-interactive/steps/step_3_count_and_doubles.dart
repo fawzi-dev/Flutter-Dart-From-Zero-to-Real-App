@@ -3,6 +3,22 @@
 // Finished, and identical to lib/main.dart below this header. One more
 // field, a subtitle that reads it, and a widget that only exists when both
 // dice match.
+//
+// ON CAMERA, in this order:
+//   1. int rollCount = 0 in the State; rollCount++ inside rollDice's setState.
+//   2. The subtitle reports it: rollCount == 0 ? "Tap ROLL to play" :
+//      "Rolls: $rollCount" -- the ? : from lesson 4.7.
+//   3. final isDoubles = leftDie == rightDie && rollCount > 0, at the top of
+//      build. "A variable in build? 9.2 said no!" The scoreboard: it
+//      REMEMBERS the scores, nobody writes "tie" on it, you WORK IT OUT.
+//      Does a tap change it? A field. Can I work it out from the fields?
+//      Work it out in build. A bool field would be a sticky note you must
+//      update everywhere -- forget once and it lies. Store the facts, work
+//      out the answers. rollCount > 0: before the first roll both show 1.
+//   4. DOUBLES! with a collection if. Prove it in DartPad first:
+//      [1, 2, if (x > 5) 3]. Roll until doubles.
+//   5. Three ways to show something conditionally: ? : on a value, a
+//      collection if on a widget, and (in 9.10) swapping whole views on a bool.
 
 import 'dart:math';
 

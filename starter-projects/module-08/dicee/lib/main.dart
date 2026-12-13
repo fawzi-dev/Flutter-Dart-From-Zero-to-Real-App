@@ -24,10 +24,111 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        // TODO: Build the Dicee screen here (Module 8: layout only).
-        // Dice images ready: assets/dice-1.png ... assets/dice-6.png
+      home: DiceePage(),
+    );
+  }
+}
+
+class DiceePage extends StatelessWidget {
+  const DiceePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              kFeltDark,
+              kFeltLight,
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: Column(
+              children: [
+                Text(
+                  "DICE",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 34,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                Text(
+                  "Tap ROLL to play",
+                  style: TextStyle(color: kSubtitle),
+                ),
+
+                Spacer(),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: DieFace(value: 3),
+                    ),
+                    Expanded(
+                      child: DieFace(
+                        value: 5,
+                      ),
+                    ),
+                  ],
+                ),
+
+                Spacer(),
+
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 44, vertical: 18),
+                  decoration: BoxDecoration(
+                    color: kButtonFill,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    spacing: kGapS,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.casino),
+                      Text(
+                        "ROLL",
+                        style: TextStyle(
+                          color: kButtonText,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
+    );
+  }
+}
+
+class DieFace extends StatelessWidget {
+  const DieFace({super.key, required this.value});
+
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.all(kGapM),
+      padding: EdgeInsets.all(kGapM),
+      decoration: BoxDecoration(
+        color: kDiePad,
+        borderRadius: BorderRadius.circular(
+          24,
+        ),
+      ),
+      child: Image.asset('assets/dice-$value.png'), // assets/dice-2.png
     );
   }
 }

@@ -1,5 +1,5 @@
 // Module 6 CAPSTONE — Console Expense Tracker (reference implementation)
-// Matches solution videos 6.4–6.8. Grade yourself against the RUBRIC, not this file.
+// Matches solution videos 6.4–6.8. Students grade against the RUBRIC, not this file.
 //
 // Run it with:  dart run
 //

@@ -1,6 +1,6 @@
 // Ticket Booking v2 -- the Module 8 screen, woken up.
 //
-// The same screen built in Module 8, with the same names: EvenDetails,
+// The same screen Fawzi built in Module 8, with his names: EvenDetails,
 // DividerContainer, Tiers, StepButton. Module 9 adds the controls, one lesson
 // at a time:
 //   9.5 P1  the heart and steppers become IconButtons, with a VoidCallback;

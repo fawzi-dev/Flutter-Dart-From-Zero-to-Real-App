@@ -3,6 +3,18 @@
 // Proof that const widgets are not built again. ConstScreen has a counter and
 // the same LoudLabel twice; only one is const. LoudLabel prints whenever it
 // is built. Tap Add one: the terminal shows only the one without const.
+//
+// ON CAMERA, in this order:
+//   1. Below HeightScreen, LoudLabel: a StatelessWidget whose build prints
+//      'built: $name'. Then ConstScreen with stful: a count and Add one.
+//      home: ConstScreen().
+//   2. Two LoudLabels: one without const, one with. The editor puts a blue
+//      line under the first one: it is asking for const.
+//   3. Run. The terminal: built: without const, built: with const.
+//   4. Tap Add one, three times. The count goes up; the terminal shows
+//      'built: without const' three more times, and 'with const' never again.
+//   5. Why: a const widget is the very same object every build, so Flutter
+//      sees nothing changed and does not build it again.
 
 import 'package:flutter/material.dart';
 

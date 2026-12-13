@@ -1,6 +1,18 @@
-// End of lesson 9.6 P4 -- "Delivery Is a Choice, Not a Sentence".
+// End of lesson 9.6 P4 -- "Where Should the Tickets Arrive?".
 //
-// Delivery comes from a fixed list, so nobody can type Emial.
+// Delivery comes from a fixed list of the three ways the app can send a
+// ticket, so nobody can type Emial.
+//
+// ON CAMERA, in this order:
+//   1. The story: how should your ticket arrive? Hana types Email, Dara types
+//      Emial, Aram types 'sms please'. The app can send three ways only.
+//   2. A text field takes all of it. Don't check what they type -- offer only
+//      the answers you can send.
+//   3. String delivery = 'Email' in the State. A Row under the discount code:
+//      Delivery, a gap, a DropdownButton<String> with three items.
+//   4. value shows the field; onChanged hands back the choice; setState
+//      stores it. Leave the null guard out first and read the error aloud.
+//   5. Be Aram: pick SMS. Then At venue, then Email.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

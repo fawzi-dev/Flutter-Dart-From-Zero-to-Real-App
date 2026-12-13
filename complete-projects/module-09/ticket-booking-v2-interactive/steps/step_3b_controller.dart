@@ -3,6 +3,19 @@
 // The field from 9.6 P1 gets a controller: the app can finally read what was
 // typed. Apply prints it. A controller is created once, as a field of the
 // State, and disposed when the screen goes away.
+//
+// ON CAMERA, in this order:
+//   1. The cliffhanger from 9.6 P1: type CITADEL20, tap Apply -- the app
+//      cannot see it. There is no field.text: a TextField is a description,
+//      rebuilt every time, so it cannot hold anything.
+//   2. The remote control: final codeController = TextEditingController(),
+//      a field of the State. Connect it: controller: codeController.
+//   3. Apply reads it: debugPrint(codeController.text). Type, tap: printed.
+//   4. dispose(): codeController.dispose() above super.dispose(). Create a
+//      controller, dispose the controller -- same class, both ends.
+//   5. Deliberate bug: move the controller into build, type a code, then tap
+//      the + stepper. setState rebuilds the screen and the field empties --
+//      something unrelated wiped it. Move the controller back, try again.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

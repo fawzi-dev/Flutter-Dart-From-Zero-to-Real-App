@@ -1,6 +1,6 @@
 # Challenge 2 — Fix the Bugs (Flutter app edition)
 
-Five bugs from the exact territory you just learned: callbacks, `setState`, `Navigator.pop`, `ListView`, and forms. For each one:
+Six bugs from the exact territory you just learned: callbacks, `setState`, `Navigator.pop`, `ListView`, forms, and keys. Lesson 10.12 P1 covers bugs 1–3; 10.12 P2 covers bugs 4–6. For each one:
 1. name the symptom,
 2. explain the real cause,
 3. write the smallest honest fix.
@@ -16,7 +16,14 @@ FloatingActionButton.extended(
 )
 ```
 
-### Bug 2 — The user pressed back
+### Bug 2 — The data changed, the UI did not
+```dart
+void toggleItem(GroceryItem item) {
+  item.bought = !item.bought;
+}
+```
+
+### Bug 3 — The user pressed back
 ```dart
 Future<void> openAddScreen() async {
   final newItem = await Navigator.push<GroceryItem>(
@@ -28,7 +35,7 @@ Future<void> openAddScreen() async {
 }
 ```
 
-### Bug 3 — The list has no height
+### Bug 4 — The list has no height
 ```dart
 body: Column(
   children: [
@@ -39,13 +46,6 @@ body: Column(
     ),
   ],
 ),
-```
-
-### Bug 4 — The data changed, the UI did not
-```dart
-void toggleItem(GroceryItem item) {
-  item.bought = !item.bought;
-}
 ```
 
 ### Bug 5 — The keyboard ate the screen
@@ -67,12 +67,29 @@ body: Padding(
 ),
 ```
 
+### Bug 6 — The wrong name tag
+```dart
+ListView.builder(
+  itemCount: items.length,
+  itemBuilder: (context, index) {
+    final item = items[index];
+    return Dismissible(
+      key: ValueKey(index),
+      onDismissed: (_) => setState(() => items.remove(item)),
+      child: GroceryTile(item: item, onToggle: () {}),
+    );
+  },
+),
+```
+Swiping the **last** row works. Swiping a row in the **middle** does not.
+
 ## Hint ladder
-- Bug 1 is the same bug as `sayHello` vs `sayHello()` in Module 3 and `onPressed` in Module 9.
-- Bug 2 is the null-safety interaction bug from lesson 10.10 P1.
-- Bug 3 is Module 8.5 colliding with 10.1 P2.
-- Bug 4 is not a Dart bug. It's a Flutter rebuild bug.
+- Bug 1 is the same bug as `sayHello` vs `sayHello()` in Module 3 and `onPressed` in 9.1 P2.
+- Bug 2 is not a Dart bug. It's a Flutter rebuild bug.
+- Bug 3 is the null-safety interaction bug from lesson 10.8 P4.
+- Bug 4 is 8.5 colliding with 10.1 P7.
 - Bug 5 only shows up on a real device or a small emulator when the keyboard opens.
+- Bug 6 is lesson 10.5 P3's rule (and 10.12 P2's demo). Read the red error's first line — and remember it has two possible causes.
 
 Write your answers before opening the solution. One sentence per bug is enough if the sentence is precise.
 

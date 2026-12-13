@@ -1,4 +1,4 @@
-# Quiz Engine v2 — Module 5
+# Quiz Engine v2 (classes) — Module 5 project
 
 The finished program, in `bin/`.
 

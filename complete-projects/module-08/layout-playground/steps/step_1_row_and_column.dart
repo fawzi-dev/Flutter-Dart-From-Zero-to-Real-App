@@ -2,6 +2,14 @@
 //
 // Three cards. That is the entire app, and it stays the entire app for the
 // rest of the module -- only the widget holding them changes.
+//
+// ON CAMERA, in this order:
+//   1. Column of three cards. Run it. They stack.
+//   2. Change the word Column to Row. Save. They sit side by side.
+//   3. Point at children: it is the List from Module 4, laid out in order.
+//   4. Main axis / cross axis, with the hand gesture.
+//   5. Wrap the last two cards in a Column, inside the Row -- nesting.
+//   6. mainAxisSize.min on the Column, to shrink it to its children.
 
 import 'package:flutter/material.dart';
 

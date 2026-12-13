@@ -1,13 +1,4 @@
-# Quiz Engine v1 — Module 4
+# Quiz Engine v1 (parallel lists) — Module 4 project
 
-The finished program, in `bin/`.
-
-Built on parallel lists — deliberately. Module 5 shows why that breaks.
-
-## Run it
-
-From this folder:
-
-```
-dart run
-```
+Run locally: `dart run`
+Or paste `the file in bin/` into [dartpad.dev](https://dartpad.dev) — the course uses DartPad for all console modules.

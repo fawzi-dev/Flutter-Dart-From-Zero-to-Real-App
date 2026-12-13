@@ -1,4 +1,4 @@
-// Ticket Booking — the project you build across Module 8.
+// Ticket Booking — the project Fawzi builds on camera across Module 8.
 //
 // Every layout idea is met first in layout-playground. This is where they get
 // used on something real, built top to bottom, one piece per video:

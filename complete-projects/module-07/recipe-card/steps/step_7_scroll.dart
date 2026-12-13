@@ -51,7 +51,7 @@ class KitchenScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       // Colours set straight on the widgets, with named parameters. There is
-      // an app-wide way to do this (ThemeData) and it is Module 13's subject.
+      // an app-wide way to do this (ThemeData) and it is Module 12's subject.
       backgroundColor: kBackground,
       appBar: AppBar(
         backgroundColor: kTomato,

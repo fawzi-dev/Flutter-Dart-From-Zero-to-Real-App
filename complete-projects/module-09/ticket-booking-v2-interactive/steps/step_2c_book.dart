@@ -4,6 +4,23 @@
 // Book is a real ElevatedButton, the seats sold live in the State, and
 // booking moves the bar. Nothing new is taught -- buttons from 9.1, setState
 // from 9.3, a guard clause from 2.9.
+//
+// ON CAMERA, in this order:
+//   1. Tap Book: nothing. It is still the Container from Module 8 -- a
+//      picture of a button, like Roll in 9.1 P1.
+//   2. Replace the Container with an ElevatedButton. styleFrom keeps the
+//      look: kAccent, white text, the padding, the 14 rounding (Dicee's Roll
+//      button, 8.10 P2). SizedBox(width: double.infinity) keeps it as wide.
+//      Tap it: it ripples.
+//   3. BookButton takes a VoidCallback onPressed -- the same move StepButton
+//      made in 9.5 P1. The screen hands it book.
+//   4. The bar says 142 because 142 is typed. Move int sold = 142 into the
+//      State and hand it to SoldBar.
+//   5. book(): setState(() => sold += quantity). Book 2, then 8: the bar
+//      moves, and the seats left shrink.
+//   6. Keep booking until the bar is full and past it: 230 sold of 200. Add
+//      the guard -- if sold + quantity would pass 200, return. Every control
+//      on the card now works.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

@@ -1,4 +1,4 @@
-# Guessing Game v2 — Module 3
+# Guessing Game v2 (functions refactor) — Module 3 project
 
 The finished program, in `bin/`.
 

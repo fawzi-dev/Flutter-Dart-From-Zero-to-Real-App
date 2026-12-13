@@ -34,7 +34,7 @@ And three habits, none of them a widget:
    - exactly one accent — the selected tier, the badge and the Book button
    - the greys are one grey, `kMuted`, everywhere
 
-> **Try it:** break each of those three and put it back. Change a gap to a
+> **On camera:** break each of those three and put it back. Change a gap to a
 > raw `19`. Make a second tier red. Nudge one `kMuted` slightly. Nobody can
 > name what changed; everybody can feel it.
 

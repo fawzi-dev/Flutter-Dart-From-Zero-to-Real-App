@@ -3,6 +3,23 @@
 // The app takes its colours from kAccent, and a discount code is checked with
 // two guards. The total getter reads one more field, and nothing else on the
 // screen had to be told.
+//
+// ON CAMERA, in this order:
+//   1. Apply prints CITADEL20, and the total still says 120,000. Printing is
+//      not a discount.
+//   2. The story: Sara sends the code to the group. Hana taps Apply on an
+//      empty field, Dara types CITADEL50 from memory, Aram types ' citadel20 '
+//      on his phone -- the right code, typed carelessly.
+//   3. codeError and discountPercent in the State. applyCode() with two
+//      guards, reading codeController.text as it is. errorText: codeError.
+//      Be Hana, then Dara: each gets its own sentence.
+//   4. Be Aram: rejected. A space at each end and small letters -- to Dart a
+//      different string. Add .trim().toUpperCase() before the guards. Aram
+//      again: accepted. Strict about WHAT, generous about HOW.
+//   5. The total getter reads discountPercent, with ~/ (lesson 1.3). Apply:
+//      120,000 becomes 96,000, and nothing told the total.
+//   6. Still purple. theme: on MaterialApp, seeded with kAccent; const comes
+//      off MaterialApp. Hot restart: every control takes our red.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

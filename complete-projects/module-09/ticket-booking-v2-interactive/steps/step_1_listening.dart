@@ -6,6 +6,21 @@
 // QuantityRow take a VoidCallback: they report a tap, the screen decides what
 // it means. Then quantity is a local inside build -- the counter's bug from
 // 9.2, on a real screen. The terminal counts; the screen stays at 2.
+//
+// ON CAMERA, in this order:
+//   1. Open the Module 8 screen. Tap everything: nothing happens. Every
+//      'button' on it is a picture of one.
+//   2. The heart: Icon becomes IconButton, printing 'favourite pressed'.
+//   3. StepButton: what should it do when tapped? It can't know -- plus and
+//      minus are the same widget. So it takes the job from outside: a
+//      VoidCallback, exactly like DieFace's onTap in 9.4. A recap, not new.
+//      Icon becomes IconButton(onPressed: onPressed), icon size 18: the
+//      IconButton has its own padding, and 24 no longer fits the box.
+//   4. QuantityRow passes it on: onMinus and onPlus. Hand them over bare, no
+//      brackets (9.1 P2). Print from the screen: 'minus pressed'.
+//   5. Now make them change the number: int quantity = 2 at the top of build,
+//      quantity-- and quantity++. Tap plus: 3, 4, 5 in the terminal. The
+//      screen says 2. "You know this bug." Leave it broken.
 
 import 'package:flutter/material.dart';
 

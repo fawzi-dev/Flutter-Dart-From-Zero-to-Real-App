@@ -1,6 +1,6 @@
 // A smoke test for the recipe card.
 //
-// You don't write tests until much later in the course — this exists so
+// Students do not write tests until much later in the course — this exists so
 // that anyone cloning the repo can prove the project still builds and renders
 // without plugging in a phone.
 

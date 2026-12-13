@@ -9,8 +9,8 @@
 // has to come off. That is the 7.10 rule biting for real rather than in an
 // exercise.
 //
-// Try three faces before settling — playfairDisplay, lora, bitter all suit
-// a recipe — and be able to say why you picked the one you picked.
+// On camera: try three faces before settling — playfairDisplay, lora, bitter
+// all suit a recipe — and say out loud why you picked the one you picked.
 //
 // Note google_fonts downloads the font the first time the app runs, so the
 // very first launch needs an internet connection.

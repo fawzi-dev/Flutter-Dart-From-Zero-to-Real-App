@@ -1,11 +1,4 @@
-# Tip Calculator — Module 1
+# Tip Calculator — Module 1 project
 
-The finished program, in `bin/`.
-
-## Run it
-
-From this folder:
-
-```
-dart run
-```
+Run locally: `dart run`
+Or paste `the file in bin/` into [dartpad.dev](https://dartpad.dev) — the course uses DartPad for all console modules.

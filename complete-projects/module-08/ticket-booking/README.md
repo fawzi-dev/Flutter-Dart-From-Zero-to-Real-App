@@ -1,6 +1,6 @@
-# Ticket Booking — the Module 8 lesson project
+# Ticket Booking — the Module 8 instructor project
 
-The screen built in the videos, one piece per video, across all of
+The screen **Fawzi builds on camera**, one piece per video, across all of
 Module 8. `lib/main.dart` is the finished screen.
 
 ```
@@ -32,8 +32,8 @@ title, a button. This screen is a different shape: a tall Column with several
 Rows, a Stack, and Expanded doing two different jobs.
 
 And it is **honest**. Every number on it means something, and by Module 9 every
-control genuinely changes one. Nothing on it is decoration pretending to be
-data.
+control genuinely changes one. That matters more than it sounds — it is the one
+instructor project a student could otherwise catch you faking.
 
 ## The three polish habits (step 9)
 
@@ -41,7 +41,7 @@ None of them is a widget, and together they are most of the distance between
 "a tutorial app" and "an app":
 
 1. **A spacing scale.** `kGapS/M/L/XL` — 8, 12, 24, 32. Four numbers, reused.
-   Change one to 19 and the screen feels wrong before anyone can say
+   Change one to 19 on camera and the screen feels wrong before anyone can say
    why.
 2. **Derived, not stored.** The sold bar is `flex: sold` against
    `flex: remaining`. It cannot disagree with the numbers either side of it,
@@ -59,6 +59,12 @@ there is a test for it.
 **The total row is fixed + Expanded.** A long price on a narrow phone is
 exactly the overflow from 8.5. Letting the price take the remaining width and
 align right means it can never happen.
+
+## Before recording
+
+`assets/event.jpg` is drawn placeholder art. Swap it for any wide photo — a
+real venue, a poster, anything — keep the filename, and nothing in the code
+changes.
 
 ## Scope
 

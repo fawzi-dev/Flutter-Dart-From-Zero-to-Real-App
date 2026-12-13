@@ -3,6 +3,17 @@
 // The counter's fix, in a real app. DiceePage is Stateful, the two dice are
 // fields of the State, and ROLL is a real button that changes them inside
 // setState. The layout from Module 8 is untouched.
+//
+// ON CAMERA, in this order:
+//   1. Convert DiceePage to a StatefulWidget (the refactor action, 9.3 P1).
+//   2. leftDie and rightDie as fields, both 1. Hand them to DieFace in place
+//      of the 3 and the 5. Save: both dice show 1 -- the data drives it.
+//   3. rollDice() with Random().nextInt(6) + 1 inside setState, and
+//      import 'dart:math' (the Module 2 guessing game).
+//   4. ROLL: the Container that only looked like a button becomes
+//      ElevatedButton.icon, styled with ElevatedButton.styleFrom.
+//      onPressed: rollDice -- no brackets (9.1 P2). Tap it. Hold up the phone.
+//   5. Read the loop out loud: tap, setState, build runs, new dice.
 
 import 'dart:math';
 

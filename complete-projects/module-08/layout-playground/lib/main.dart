@@ -2,6 +2,15 @@
 //
 // Row puts things beside each other. Column puts things under each other.
 // Stack puts things ON each other, and that is the third and last one.
+//
+// ON CAMERA, in this order:
+//   1. Put two cards in a Stack. The second one covers the first. Say it:
+//      list order is back-to-front now, not left-to-right.
+//   2. Replace the second with the FEW LEFT pill. It lands top left.
+//   3. Wrap it in Positioned with top and right. Now it sits on the corner.
+//   4. Change the numbers live. They are distances from the edges.
+//   5. Take the Positioned off and show the pill jumping back.
+//   6. Say the rule: Positioned only means anything inside a Stack.
 
 import 'package:flutter/material.dart';
 

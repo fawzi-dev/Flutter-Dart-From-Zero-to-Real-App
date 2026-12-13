@@ -21,7 +21,7 @@ flutter run
 
 `lib/main.dart` is the finished state. To go back to any lesson, copy a file
 out of `steps/` over `lib/main.dart` — see `steps/README.md` for what each one
-covers.
+covers and the beats for the video it belongs to.
 
 ## What is deliberately not here
 

@@ -3,7 +3,7 @@
 // One. Not three. The copy-paste is what the challenge exists to prevent, and
 // the extraction is the next video.
 //
-// Two things happened in this lesson:
+// Two things happened on camera here:
 //
 //   - the red screen: color: and decoration: on the same Container. It was not
 //     staged — it is what your fingers do after a video of typing color:. The

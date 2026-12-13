@@ -3,6 +3,17 @@
 // The counter's fix, on the ticket card -- and only that. TicketScreen is
 // Stateful, quantity and isFavourite are fields of the State, every change is
 // inside setState, and the total is a getter, so nothing updates it by hand.
+//
+// ON CAMERA, in this order:
+//   1. Convert TicketScreen with the refactor action (9.3 P1, same move).
+//   2. Move int quantity = 2 out of build, into the State. Wrap the change in
+//      setState. Tap plus: it moves. The fix, on a real screen.
+//   3. Two methods, one plain if each: addTicket() only below 8,
+//      removeTicket() only above 1. onPlus: addTicket -- no brackets.
+//   4. The heart: bool isFavourite, and build reads it to pick the icon.
+//   5. The total: int get total => 60000 * quantity, and TotalRow is handed
+//      '$total IQD'. Press plus: the total follows. Nobody wrote code that
+//      updates it. (VIP only, and no commas yet: 9.5 P3.)
 
 import 'package:flutter/material.dart';
 

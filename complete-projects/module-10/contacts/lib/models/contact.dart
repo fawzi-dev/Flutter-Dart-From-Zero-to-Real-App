@@ -8,11 +8,7 @@ class Contact {
   final String phone;
   bool favourite;
 
-  Contact({
-    required this.name,
-    required this.phone,
-    this.favourite = false,
-  });
+  Contact({required this.name, required this.phone, this.favourite = false});
 
   /// The letter in the avatar circle. A tiny bit of display logic that
   /// belongs to the data, not to a widget.

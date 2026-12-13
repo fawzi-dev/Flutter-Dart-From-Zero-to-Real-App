@@ -17,9 +17,9 @@ class ContactsScreen extends StatefulWidget {
 class _ContactsScreenState extends State<ContactsScreen> {
   // `final` means the variable can't point at a DIFFERENT list. The list's
   // contents change all day. Lesson 4.1, finally earning its keep.
-  final contacts = <Contact>[
+  final contacts = [
     Contact(name: 'Sara Ahmed', phone: '0100 111 2233'),
-    Contact(name: 'Payam Rezaei', phone: '0100 444 5566', favourite: true),
+    Contact(name: 'Peshawa Karim', phone: '0100 444 5566', favourite: true),
     Contact(name: 'Nour Hassan', phone: '0100 777 8899'),
   ];
 
@@ -39,21 +39,24 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   void deleteContact(Contact contact) {
-    final removedContact = contact;
-    final removedIndex = contacts.indexOf(contact);
+    // Save what you are about to lose -- and where it was.
+    final removed = contact;
+    final at = contacts.indexOf(contact);
 
-    setState(() => contacts.remove(contact));
+    setState(() {
+      contacts.remove(contact);
+    });
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${removedContact.name} removed'),
+        content: Text('${removed.name} removed'),
         action: SnackBarAction(
           label: 'UNDO',
-          // Remember the contact AND its position, then put it back where it
-          // was. Undo is cheaper than it looks.
-          onPressed: () => setState(
-            () => contacts.insert(removedIndex, removedContact),
-          ),
+          onPressed: () {
+            setState(() {
+              contacts.insert(at, removed); // back where it was
+            });
+          },
         ),
       ),
     );
@@ -100,8 +103,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 }
 
-/// A blank white screen tells the user nothing. This tells them what to do,
-/// for about eight lines.
+/// A blank white screen looks broken. This looks intentional.
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 
@@ -109,11 +111,11 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.person_add_alt, size: 80, color: Colors.grey),
+          Icon(Icons.people_outline, size: 64, color: Colors.grey),
           SizedBox(height: 12),
-          Text('No contacts yet', style: TextStyle(color: Colors.grey)),
+          Text('No contacts yet', style: TextStyle(fontSize: 18)),
           SizedBox(height: 4),
           Text(
             'Tap + to add your first one',

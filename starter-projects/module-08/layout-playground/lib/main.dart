@@ -41,7 +41,52 @@ class PlaygroundScreen extends StatelessWidget {
       ),
       body: const Padding(
         padding: EdgeInsets.all(kGapL),
-        child: SizedBox(),
+        child: Center(
+          child: ColoredBox(
+            color: Colors.black,
+            child: SizedBox(
+              height: 500,
+              width: 500,
+              child: Stack(
+                alignment: AlignmentDirectional.center,
+                children: [
+                  Positioned(
+                    left: 75,
+                    top: 50,
+                    height: 250,
+                    width: 250,
+                    child: ColorCard(
+                      title: "One",
+                      color: kRed,
+                      width: 200,
+                      height: 200,
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: ColorCard(
+                      title: "Two",
+                      color: kBlue,
+                      width: 150,
+                      height: 150,
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    bottom: 0,
+                    child: ColorCard(
+                      title: "Three",
+                      color: kGold,
+                      width: 100,
+                      height: 100,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -71,17 +116,12 @@ class ColorCard extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Center(
-        widthFactor: 1,
-        heightFactor: 1,
-        child: Text(
-          title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+      child: Text(
+        title,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );

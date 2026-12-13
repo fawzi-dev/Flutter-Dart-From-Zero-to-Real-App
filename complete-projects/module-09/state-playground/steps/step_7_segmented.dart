@@ -3,6 +3,19 @@
 // Two short choices, both on screen, one tap to switch: a SegmentedButton
 // above the height card. The Gender enum names the two answers; selected
 // takes a Set, and selection.first takes the one value back out.
+//
+// ON CAMERA, in this order:
+//   1. Open HeightScreen from 9.8 P2. How many taps does a dropdown cost for
+//      two choices? Two -- and one choice is always hidden.
+//   2. enum Gender { male, female } above main (5.4), and Gender gender =
+//      Gender.male next to height.
+//   3. The SegmentedButton above the card: segments, selected, and
+//      onSelectionChanged + setState. Same family shape, new names.
+//   4. The Set slide: {gender} in curly braces. Nothing in it twice.
+//   5. Tap Female: the highlight follows, and the height stays put.
+//   6. Tap Male again while selected: nothing. There's always an answer.
+//   7. Choose by the problem: limits -> Slider; two or three short choices
+//      -> SegmentedButton; more, or longer -> DropdownButton.
 
 import 'package:flutter/material.dart';
 

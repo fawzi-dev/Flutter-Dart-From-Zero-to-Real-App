@@ -3,6 +3,21 @@
 // The chips stop being pictures. The prices are a list, the State remembers
 // which chip is picked (tierIndex), and the total reads the picked price. The
 // intl package puts the commas in.
+//
+// ON CAMERA, in this order:
+//   1. Tap BACKSTAGE: nothing. And look at the chip prices: 35,00 -- typed by
+//      hand in Module 8, and typed wrong.
+//   2. const prices = [35000, 60000, 95000]: real numbers, one list (4.1).
+//   3. flutter pub add intl. One line: money() with NumberFormat('#,###').
+//      The chips show money(prices[0]) -- 35,000, worked out, not typed.
+//   4. int tierIndex = 1 in the State. The total becomes
+//      prices[tierIndex] * quantity, and TotalRow shows money(total).
+//   5. TierChip gets a VoidCallback onTap, and InkWell + Ink so it ripples
+//      (9.1 P3). Ink, not Container: a Container's colour covers the ripple.
+//   6. Tiers takes selected and onChanged. onChanged is handed WHICH chip --
+//      void Function(int), not VoidCallback. isSelected: selected == 0.
+//   7. Pick BACKSTAGE, press plus: the chip, the price and the total all
+//      follow one field.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

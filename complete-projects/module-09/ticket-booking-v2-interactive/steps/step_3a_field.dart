@@ -3,6 +3,20 @@
 // The concert has a discount code, and the ticket has nowhere to type it.
 // A TextField, dressed with InputDecoration, beside an Apply button that
 // does nothing yet. Reading what was typed is 9.6 P2.
+//
+// ON CAMERA, in this order:
+//   1. The story: a friend sends CITADEL20, 20% off. Open the ticket. Where
+//      do you type it? Every control so far is a tap. A code is typed.
+//   2. TextField(), under the quantity row. Save, tap it: a cursor, the
+//      keyboard comes up, type. It already works.
+//   3. It is invisible until you tap it. Dress it: InputDecoration with
+//      labelText, then hintText, then border: OutlineInputBorder(). Save
+//      after each one. Everything visual about a text field lives there.
+//   4. Apply beside it: a Row with the TextField and an ElevatedButton.
+//      Save: a red screen -- a TextField in a Row has no width of its own.
+//      Wrap it in Expanded (8.5). Fixed.
+//   5. Type CITADEL20, tap Apply: nothing. The cliffhanger: the app cannot
+//      see what you typed. That is 9.6 P2.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

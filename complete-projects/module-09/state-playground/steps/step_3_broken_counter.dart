@@ -2,6 +2,15 @@
 //
 // BROKEN ON PURPOSE. This is the file as the video leaves it: the terminal
 // counts up, the screen stays at 0. Do not fix it here -- 9.3 Part 1 does.
+//
+// ON CAMERA, in this order:
+//   1. Below ButtonScreen, a new screen: CounterScreen. int count = 0 INSIDE
+//      build, a Text showing it, a button that does count++ and prints.
+//   2. home: CounterScreen(). Save. It shows 0.
+//   3. Tap. Nothing. Tap again, more times than feels comfortable.
+//   4. NOW the terminal: count is now 1, 2, 3. The variable is fine.
+//   5. The diagnosis, both halves: nothing asks build to run again, and count
+//      lives inside build, so a rebuild would reset it anyway.
 
 import 'package:flutter/material.dart';
 

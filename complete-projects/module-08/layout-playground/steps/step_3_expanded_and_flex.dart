@@ -3,6 +3,16 @@
 // The only step with more than one row on screen, and on purpose: the point
 // of Expanded is the difference between the first row and the second, and
 // they have to be visible at the same time for that to land.
+//
+// ON CAMERA, in this order:
+//   1. Type the first Row alone. Look at the empty space on the right.
+//   2. Wrap the first card in Expanded. It eats all of it.
+//   3. Wrap the other two. Now they share, equally.
+//   4. flex: 2 on the red one. Say "two parts out of four", not "double".
+//   5. Change Expanded to Flexible on one card. Nothing moves -- because
+//      Flexible lets the child stay smaller, and the card already is.
+//   6. Give that card width: 300 and swap the two back and forth. Expanded
+//      forces the width; Flexible allows it. That is the whole difference.
 
 import 'package:flutter/material.dart';
 
